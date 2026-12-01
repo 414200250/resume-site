@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>許秝瑋 - 個人簡歷</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Microsoft JhengHei", sans-serif; display: flex; min-height: 100vh; color: #333; }
+
+    /* 左側可收合選單 */
+    .sidebar {
+      width: 210px;
+      background-color: #f8fafc;
+      border-right: 1px solid #cbd5e1;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      transition: width 0.3s ease;
+      overflow: hidden;
+      z-index: 100;
+    }
+    .sidebar.collapsed {
+      width: 56px;
+    }
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background-color: #3b82f6;
+      color: white;
+      font-weight: bold;
+      height: 56px;
+    }
+    .sidebar.collapsed .menu-title { display: none; }
+    .toggle-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .nav-links { list-style: none; }
+    .nav-links li a {
+      display: block;
+      padding: 16px;
+      text-decoration: none;
+      color: #1e293b;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .nav-links li a:hover { background-color: #e0f2fe; }
+    .sidebar.collapsed .nav-links { display: none; }
+
+    /* 右側主內容區 */
+    .main-content {
+      margin-left: 210px;
+      flex: 1;
+      transition: margin-left 0.3s ease;
+    }
+    .sidebar.collapsed + .main-content {
+      margin-left: 56px;
+    }
+
+    section { padding: 40px 32px; border-bottom: 1px solid #e2e8f0; }
+    .section-banner {
+      background-color: #60a5fa;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      font-size: 1.3rem;
+    }
+
+    /* 個人資訊 */
+    .profile-box { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
+    .avatar-placeholder {
+      width: 120px; height: 120px; border: 2px solid #94a3b8;
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #f1f5f9;
+    }
+
+    /* 技能進度條 */
+    .skill-group { margin-bottom: 24px; }
+    .skill-group h3 { margin-bottom: 12px; color: #1e40af; }
+    .skill-item { margin-bottom: 14px; }
+    .skill-label { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: bold; }
+    .bar-bg { width: 100%; max-width: 500px; height: 18px; border: 1px solid #94a3b8; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; text-align: right; padding-right: 6px; font-size: 12px; line-height: 18px; font-weight: bold; }
+
+    /* 時間軸 */
+    .timeline { border-left: 6px solid #facc15; padding-left: 20px; margin-left: 12px; }
+    .timeline-item { position: relative; margin-bottom: 24px; }
+    .timeline-item::before {
+      content: ""; width: 12px; height: 12px; border-radius: 50%;
+      background: #3b82f6; position: absolute; left: -29px; top: 5px;
+    }
+
+    /* 作品集 2x2 卡片 */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .card-img { height: 140px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #cbd5e1; }
+    .card-body { padding: 14px; }
+
+    /* 手機版響應式 (<600px) */
+    @media (max-width: 600px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      section { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 左側可收合選單 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="menu-header">
+      <span class="menu-title">選單</span>
+      <button class="toggle-btn" id="toggleBtn" aria-label="切換選單">☰</button>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#profile">個人資訊</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#timeline">工作 / 經歷時間軸</a></li>
+      <li><a href="#projects">專案作品集</a></li>
+    </ul>
+  </aside>
+
+  <!-- 右側主要內容 -->
+  <main class="main-content">
+    <section id="profile">
+      <h2 class="section-banner">個人資訊</h2>
+      <div class="profile-box">
+        <div class="avatar-placeholder">大頭照</div>
+        <div>
+          <h3>姓名：許秝瑋</h3>
+        </div>
+      </div>
+      <p><strong>聯絡方式：</strong></p>
+      <p>Email：414200250@cloud.fju.edu.tw</p>
+      <p>GitHub：414200250</p>
+      <p>IT邦幫忙：414200250</p>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-banner">技能</h2>
+      <div class="skill-group">
+        <h3>語言</h3>
+        <div class="skill-item">
+          <div class="skill-label"><span>英文</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 70%; background: #fde047;">70%</div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>日文</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 80%; background: #7dd3fc;">80%</div></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>程式語言</h3>
+        <div class="skill-item">
+          <div class="skill-label"><span>Python</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 60%; background: #86efac;">60%</div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>C語言</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 70%; background: #fca5a5;">70%</div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label"><span>Java</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 50%; background: #d8b4fe;">50%</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h2 class="section-banner">工作 / 經歷時間軸</h2>
+      <p style="margin-bottom: 12px; font-weight: bold;">before</p>
+      <div class="timeline">
+        <div class="timeline-item"><strong>國中：</strong>和朋友在學校參加才藝表演，並在校慶當天演出。</div>
+        <div class="timeline-item"><strong>高中：</strong>參加學校辦的 FRC 營隊。</div>
+        <div class="timeline-item"><strong>大學：</strong>去 7-11 打工。</div>
+      </div>
+      <p style="margin-top: 12px; font-weight: bold;">after</p>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-banner">專案作品集</h2>
+      <div class="projects-grid">
+        <div class="card">
+          <div class="card-img">作品圖片 1</div>
+          <div class="card-body"><strong>作品名稱 1</strong><p>簡介與角色分工說明</p></div>
+        </div>
+        <div class="card">
+          <div class="card-img">作品圖片 2</div>
+          <div class="card-body"><strong>作品名稱 2</strong><p>簡介與角色分工說明</p></div>
+        </div>
+        <div class="card">
+          <div class="card-img">作品圖片 3</div>
+          <div class="card-body"><strong>作品名稱 3</strong><p>簡介與角色分工說明</p></div>
+        </div>
+        <div class="card">
+          <div class="card-img">作品圖片 4</div>
+          <div class="card-body"><strong>作品名稱 4</strong><p>簡介與角色分工說明</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    // 點擊漢堡按鈕切換收合狀態
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+    });
+
+    // 手機版預設收合，避免一開始擋住內容
+    if (window.innerWidth <= 600) {
+      sidebar.classList.add('collapsed');
+    }
+  </script>
+</body>
+</html>
