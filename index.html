@@ -76,11 +76,23 @@
       font-size: 1.3rem;
     }
 
-    /* 個人資訊 */
+    /* 個人資訊：90px 圓圈固定，內部圖片滿版置中裁切 */
     .profile-box { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
-    .avatar-placeholder {
-      width: 120px; height: 120px; border: 2px solid #94a3b8;
-      border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #f1f5f9;
+    .avatar-frame {
+      width: 90px;
+      height: 90px;
+      border: 2px solid #3b82f6;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .profile-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 45%;
+      transform: scale(1.06);
+      display: block;
     }
 
     /* 技能進度條 */
@@ -106,11 +118,28 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
-    .card-img { height: 140px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #cbd5e1; }
+    .card-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .card-gallery img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
     .card-body { padding: 14px; }
+    .card-body p { margin-top: 6px; font-size: 0.92rem; line-height: 1.5; }
+    .card-role { margin-top: 8px; font-size: 0.85rem; color: #475569; }
 
     /* 手機版響應式 (<600px) */
     @media (max-width: 600px) {
+      .main-content { margin-left: 56px; }
       .projects-grid { grid-template-columns: 1fr; }
       section { padding: 24px 16px; }
     }
@@ -137,7 +166,9 @@
     <section id="profile">
       <h2 class="section-banner">個人資訊</h2>
       <div class="profile-box">
-        <div class="avatar-placeholder">大頭照</div>
+        <div class="avatar-frame">
+          <img class="profile-avatar" src="images/avatar.png" alt="許秝瑋的大頭照">
+        </div>
         <div>
           <h3>姓名：許秝瑋</h3>
         </div>
@@ -193,20 +224,51 @@
       <h2 class="section-banner">專案作品集</h2>
       <div class="projects-grid">
         <div class="card">
-          <div class="card-img">作品圖片 1</div>
-          <div class="card-body"><strong>作品名稱 1</strong><p>簡介與角色分工說明</p></div>
+          <div class="card-gallery">
+            <img src="images/bio-cover.png" alt="手腦並用玩生物課程成果封面">
+            <img src="images/bio-microscope.jpg" alt="顯微世界植物細胞觀察成果">
+          </div>
+          <div class="card-body">
+            <strong>手腦並用玩生物 — 課程成果</strong>
+            <p>高中選修課程成果整理，透過顯微鏡觀察各種植物細胞，分析細胞特徵與功能之間的關聯。</p>
+            <p class="card-role"><strong>角色分工：</strong>獨立完成實驗觀察紀錄、成果簡報設計與圖文整理。</p>
+          </div>
         </div>
+
         <div class="card">
-          <div class="card-img">作品圖片 2</div>
-          <div class="card-body"><strong>作品名稱 2</strong><p>簡介與角色分工說明</p></div>
+          <div class="card-gallery">
+            <img src="images/insomnia-cover.png" alt="基礎人體醫學概論報告失眠症封面">
+            <img src="images/insomnia-treatment.png" alt="失眠症治療與藥物治療簡報內容">
+          </div>
+          <div class="card-body">
+            <strong>基礎人體醫學概論報告 — 失眠症</strong>
+            <p>大一下選修課程分組報告，探討失眠症的症狀、成因與評估治療。</p>
+            <p class="card-role"><strong>角色分工：</strong>負責臨床診斷與治療介入部分，整理評估、診斷流程，以及藥物治療與非藥物治療內容。</p>
+          </div>
         </div>
+
         <div class="card">
-          <div class="card-img">作品圖片 3</div>
-          <div class="card-body"><strong>作品名稱 3</strong><p>簡介與角色分工說明</p></div>
+          <div class="card-gallery">
+            <img src="images/oi-cover.png" alt="臨床醫學概論成骨不全症報告封面">
+            <img src="images/oi-treatment.png" alt="成骨不全症的治療簡報內容">
+          </div>
+          <div class="card-body">
+            <strong>臨床醫學概論報告 — 成骨不全症</strong>
+            <p>大一上選修課程分組報告，探討成骨不全症（玻璃娃娃）的疾病認識與治療方向。</p>
+            <p class="card-role"><strong>角色分工：</strong>負責成骨不全症治療章節，整理相關治療方向與仍在研究發展中的治療方式（如幹細胞治療概念與成效）。</p>
+          </div>
         </div>
+
         <div class="card">
-          <div class="card-img">作品圖片 4</div>
-          <div class="card-body"><strong>作品名稱 4</strong><p>簡介與角色分工說明</p></div>
+          <div class="card-gallery">
+            <img src="images/pd-cover.png" alt="Parkinson's Disease 英文簡報封面">
+            <img src="images/pd-causes.png" alt="帕金森氏症成因與黑質多巴胺神經元說明">
+          </div>
+          <div class="card-body">
+            <strong>英文課分組報告 — Parkinson's Disease</strong>
+            <p>大一英文課程分組簡報，以英文介紹帕金森氏症（Parkinson's Disease）。</p>
+            <p class="card-role"><strong>角色分工：</strong>負責帕金森氏症的成因部分。</p>
+          </div>
         </div>
       </div>
     </section>
